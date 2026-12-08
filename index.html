@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuis Ruang Aman Dimulai dari Kita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F1FF;--card:#fff;--ink:#241B45;--sub:#6A6290;--line:#DDD5F5;--vio:#5B3FD1;--ora:#FF8A3D;--teal:#12A594;--pink:#E8478B;--blue:#2F7BF5;--yel:#FFC83D;--ok:#0E8F5F;--okbg:#DDF6EB;--no:#C23B4E;--nobg:#FFE3E7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17122B;--card:#231C41;--ink:#F1EDFF;--sub:#B5ADD9;--line:#3A3160;--vio:#9B86FF;--ora:#FFA05E;--teal:#3CD0BD;--ok:#5FE0A9;--okbg:#12382B;--no:#FF8A9B;--nobg:#42202A}}
+:root[data-theme="dark"]{--bg:#17122B;--card:#231C41;--ink:#F1EDFF;--sub:#B5ADD9;--line:#3A3160;--vio:#9B86FF;--ora:#FFA05E;--teal:#3CD0BD;--ok:#5FE0A9;--okbg:#12382B;--no:#FF8A9B;--nobg:#42202A}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(circle at 0 0,rgba(255,138,61,.25),transparent 45%),radial-gradient(circle at 100% 25%,rgba(18,165,148,.22),transparent 45%),radial-gradient(circle at 40% 100%,rgba(232,71,139,.2),transparent 50%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1,h2,.display{font-family:'Baloo 2','Nunito',system-ui,sans-serif;line-height:1.1;margin:0}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:14px 22px;cursor:pointer;background:linear-gradient(90deg,var(--vio),var(--pink));color:#fff;width:100%;min-height:50px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:transparent;color:var(--vio);border:2px solid var(--vio)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--ora);outline-offset:2px}
+.hide{display:none!important}
+.intro{text-align:center;padding-top:28px}
+.house{width:120px;height:120px;margin:0 auto 12px}
+.intro h1{font-size:2.3rem;font-weight:800;background:linear-gradient(90deg,var(--vio),var(--pink),var(--ora));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{color:var(--sub);margin:12px 0 24px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.chip{border-radius:99px;padding:4px 14px;font-weight:800;font-size:.9rem;color:#fff}.chip:nth-child(1){background:var(--vio)}.chip:nth-child(2){background:var(--ora)}.chip:nth-child(3){background:var(--teal)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.dots{display:flex;gap:5px;flex:1}
+.dot{flex:1;height:10px;border-radius:6px;background:var(--line);transition:background .3s}
+.dot.cur{background:var(--ora)}.dot.ok{background:var(--teal)}.dot.no{background:var(--no)}
+.streak{font-weight:800;font-family:'Baloo 2',sans-serif;color:var(--ora);white-space:nowrap;min-width:3.2em;text-align:right}
+.q{background:var(--card);border:3px solid var(--ac,var(--vio));border-radius:22px;padding:20px 18px;box-shadow:0 6px 0 var(--ac,var(--vio))}
+.qn{color:var(--ac,var(--vio));font-weight:800;font-size:.9rem;margin-bottom:6px}
+.q h2{font-size:1.4rem;font-weight:600;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;font-weight:700;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;transition:transform .12s,border-color .12s}
+.opt:nth-child(1){--ob:var(--vio)}.opt:nth-child(2){--ob:var(--ora)}.opt:nth-child(3){--ob:var(--teal)}.opt:nth-child(4){--ob:var(--pink)}.opt:hover:not(:disabled){border-color:var(--ob)}
+.opt:active:not(:disabled){transform:scale(.98)}
+.opt b{background:var(--ob,var(--vio));color:#fff;border-radius:8px;min-width:26px;height:26px;display:grid;place-items:center;font-size:.85rem;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hint{margin-top:12px;background:none;border:0;color:var(--vio);font:inherit;font-weight:700;cursor:pointer;padding:6px 0}
+.hinttxt{margin-top:6px;color:var(--sub);font-style:italic}
+.fb{margin-top:16px;border-radius:14px;padding:14px;animation:pop .25s}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}
+.fb strong{display:block;font-family:'Baloo 2',sans-serif;font-size:1.2rem}
+.fb.ok strong{color:var(--ok)}.fb.no strong{color:var(--no)}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.next{margin-top:14px}
+.res{text-align:center;padding-top:16px}
+.badge{width:150px;height:150px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ora),var(--pink));color:#fff;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:3.4rem;border:6px solid var(--card);box-shadow:0 0 0 4px var(--vio);animation:pop .5s}
+.res h2{font-size:1.9rem;font-weight:800;color:var(--vio)}
+.res p{color:var(--sub);margin:8px 0 20px}
+.help{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;margin:20px 0}
+.help strong{font-family:'Baloo 2',sans-serif;font-size:1.1rem}
+.help ul{margin:6px 0 0;padding-left:20px}
+.acts{display:grid;gap:10px}
+.toast{color:var(--ok);font-weight:700;min-height:1.5em;margin-top:8px}
+.copy{width:100%;margin-top:8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:10px;resize:none}
+.rv{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--ac);border-radius:16px;padding:14px 16px;margin-bottom:12px}.rv.ok{--ac:var(--ok)}.rv.no{--ac:var(--no)}.rvn{font-weight:800;font-size:.85rem;color:var(--ac)}.rv h3{font-family:'Baloo 2',sans-serif;font-size:1.1rem;font-weight:600;margin:4px 0 8px;line-height:1.3}.rva,.rvb{font-weight:700;margin-bottom:4px}.rvc{color:var(--sub);margin-top:6px}#review{padding-top:12px}#review .acts{margin-top:16px}
+.bar{display:flex;justify-content:flex-end;gap:8px}#mute,#mus{font-size:1.3rem;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);cursor:pointer}
+.form{display:grid;gap:10px;text-align:left;margin-bottom:16px}label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
+.form input,.report input,.report select,.report textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
+.form input:focus,.report input:focus,.report select:focus,.report textarea:focus{outline:none;border-color:var(--vio)}
+.err{color:var(--no);font-weight:700;margin:0!important}.note{font-size:.85rem;color:var(--sub)}
+.sendbox,.report{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;margin:16px 0}
+.report{border-color:var(--pink);box-shadow:0 5px 0 var(--pink)}.report label{margin-top:10px}.report .acts,.sendbox .acts{margin-top:10px}
+.report h3,.sendbox h3{font-family:'Baloo 2',sans-serif;font-size:1.2rem;margin:0 0 4px;line-height:1.2}
+.lnk{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:14px;padding:14px 22px;min-height:50px;line-height:22px;color:#fff;background:#1C9B50}
+.sos{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:#fff;background:linear-gradient(135deg,var(--pink),var(--vio));border:0;border-radius:18px;padding:14px 16px;margin:0 0 16px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.2);animation:pulse 2s infinite}.sos b{display:block;font-family:'Baloo 2',sans-serif;font-size:1.1rem;line-height:1.2}.sos small{display:block;font-size:.9rem;opacity:.95}.sosi{font-size:1.8rem}@keyframes pulse{50%{transform:scale(1.02)}}
+#reportpage{padding-top:12px}#reportpage .report{margin:8px 0 16px}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class='bar'><button id='mus' aria-label='Musik latar nyala atau mati' aria-pressed='true'>🎵</button><button id='mute' aria-label='Suara nyala atau mati' aria-pressed='false'>🔊</button></div>
+<section id="intro" class="intro">
+  <svg class="house" viewBox="0 0 120 120" aria-hidden="true"><path d="M14 56 60 16l46 40v50H14z" fill="#5B3FD1"/><rect x="48" y="66" width="24" height="40" rx="5" fill="#FF8A3D"/><path d="M60 46c-9-9-22 3-8 14l8 7 8-7c14-11 1-23-8-14z" fill="#fff" transform="translate(0 -6) scale(1 .9) translate(0 4)"/><circle cx="66" cy="88" r="2.4" fill="#fff"/></svg>
+  <h1>Ruang Aman Dimulai dari Kita</h1>
+  <p>Kuis singkat tentang consent, hubungan sehat, dunia maya, dan cara menolong teman. Tidak ada nilai buruk, yang penting kamu belajar.</p>
+  <div class="chips"><span class="chip">10 soal</span><span class="chip">±3 menit</span><span class="chip">Ada hint</span></div>
+  <div class='form'>
+    <label>Nama lengkap<input id='fn' maxlength='60' autocomplete='name' placeholder='contoh: Rani Putri'></label>
+    <label>Kelas<input id='fk' maxlength='20' placeholder='contoh: XI IPA 2'></label>
+    <label>Sekolah<input id='fs' maxlength='60' placeholder='contoh: SMAN 1 Contoh'></label>
+    <p class='err hide' id='err'>Isi nama, kelas, dan sekolah dulu ya.</p>
+    <p class='note' style='margin:0'>Datamu dipakai untuk mencatat hasil kuis. Data baru terkirim ke penyelenggara kuis kalau kamu menekan tombol kirim di akhir kuis.</p>
+  </div>
+  <button class="btn" id="start">Mulai kuis</button>
+</section>
+
+<section id="game" class="hide">
+  <div class="top"><div class="dots" id="dots" aria-hidden="true"></div><div class="streak" id="streak"></div></div>
+  <div class="q">
+    <div class="qn" id="qn"></div>
+    <h2 id="qt"></h2>
+    <div class="opts" id="opts"></div>
+    <button class="hint" id="hintbtn">Butuh petunjuk?</button>
+    <div class="hinttxt hide" id="hinttxt"></div>
+    <div id="fb" class="hide" aria-live="polite"></div>
+    <button class="btn next hide" id="next">Lanjut</button>
+  </div>
+</section>
+
+<section id="review" class="hide">
+  <h2 class="display" style="font-size:1.8rem;color:var(--vio);text-align:center">Tinjau jawabanmu</h2>
+  <p style="text-align:center;color:var(--sub)" id="rvsum"></p>
+  <div id="rvlist"></div>
+  <div class="acts"><button class="btn" id="rvback">Kembali ke hasil</button><button class="btn alt" id="rvagain">Main lagi</button></div>
+</section>
+
+<section id='reportpage' class='hide'>
+  <h2 class='display' style='font-size:1.8rem;color:var(--pink);text-align:center'>Ruang bercerita</h2>
+  <p style='color:var(--sub);margin:6px 0 12px;text-align:center'>Kamu tidak sendirian. Kamu boleh bercerita, dan kamu yang memilih mau mengirimnya ke siapa.</p>
+  <div id='rpslot'></div>
+  <div class='acts'><button class='btn alt' id='rpback'>Kembali ke hasil</button></div>
+</section>
+
+<section id="result" class="res hide">
+  <div class="badge" id="score"></div>
+  <h2 id="rt"></h2>
+  <p id="rp"></p>
+  <button class='sos' id='rpbtn'><span class='sosi'>💬</span><span><b>Pernah mengalami atau melihat kekerasan seksual?</b><small>Ketuk di sini untuk bercerita dan mendapat bantuan</small></span></button>
+  <div class="acts">
+    <button class="btn" id="rvbtn" style="background:linear-gradient(90deg,var(--teal),var(--blue))">Tinjau jawabanmu</button>
+    <button class="btn" id="share">Bagikan skormu</button>
+    <button class="btn alt" id="again">Main lagi</button>
+  </div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <textarea class="copy hide" id="copy" rows="3" readonly></textarea>
+  <div class='sendbox'>
+    <h3>Catat hasilmu</h3>
+    <p class='note' style='margin:0 0 8px'>Format: Nama|Kelas|Sekolah|Skor|Waktu. Hasil baru terkirim kalau kamu menekan tombol kirim.</p>
+    <textarea class='copy' id='rekap' rows='2' readonly style='margin-top:0'></textarea>
+    <div class='acts'><a class='lnk hide' id='wguru' target='_blank' rel='noopener'>Kirim hasil (WhatsApp)</a><button class='btn alt' id='rcp'>Salin hasil</button></div>
+  </div>
+  <div class='report'>
+    <h3>Pernah mengalami atau melihat kekerasan seksual?</h3>
+    <p class='note' style='margin:0'>Kamu boleh bercerita. Tulis seperlunya saja, dan kamu yang memilih mau mengirimnya ke siapa.</p>
+    <label>Kamu sebagai...<select id='rrole'><option>Saya mengalaminya sendiri</option><option>Saya melihat kejadiannya</option><option>Teman saya mengalaminya</option></select></label>
+    <label>Ceritakan singkat (boleh tanpa detail)<textarea id='rtext' rows='4' maxlength='800' placeholder='Cukup tulis: saya butuh bantuan, kalau itu yang paling nyaman.'></textarea></label>
+    <label>Di mana atau kapan? (boleh dikosongkan)<input id='rwhere' maxlength='120'></label>
+    <label>Namamu (boleh dikosongkan)<input id='rname' maxlength='60'></label>
+    <button class='btn' id='rmake' style='margin-top:12px'>Siapkan pesan</button>
+    <div id='rout' class='hide'>
+      <textarea class='copy' id='rmsg' rows='6' readonly></textarea>
+      <div class='acts'><a class='lnk' id='rsapa' target='_blank' rel='noopener'>Kirim ke SAPA 129 (WhatsApp)</a><a class='lnk' id='rguru' target='_blank' rel='noopener' style='background:var(--teal)'>Kirim ke UPTD PPA Banyumas (WhatsApp)</a><button class='btn alt' id='rcopy'>Salin pesan</button></div>
+    </div>
+    <p class='note' style='margin:10px 0 0'>UPTD PPA di atas melayani wilayah Kabupaten Banyumas. Di daerah lain, cari layanan terdekat lewat carilayanan.com. Halaman ini tidak menyimpan atau mengirim ceritamu sendiri. Pesan baru terkirim saat kamu menekan tombol kirim di WhatsApp. Jika kamu dalam bahaya sekarang, hubungi 112.</p>
+  </div>
+  <div class="help">
+    <strong>Butuh bantuan atau ingin cerita?</strong>
+    <ul>
+      <li>Darurat: 112</li>
+      <li>SAPA 129: telepon 129 atau WhatsApp 08111-129-129</li>
+      <li>Komnas Perempuan: 021-3903963, pengaduan@komnasperempuan.go.id</li>
+      <li>UPTD PPA Kabupaten Banyumas: WhatsApp 0823-1430-7079 (Jl. Pemuda No. 24, Kober, Kec. Purwokerto Barat, Banyumas, Jawa Tengah 53131)</li>
+      <li>Cari layanan terdekat: carilayanan.com</li>
+      <li>Orang dewasa yang kamu percaya, misalnya orang tua, wali kelas, atau guru BK di sekolahmu</li>
+    </ul>
+    <p style="margin:8px 0 0;font-size:.95rem">Ini bukan salahmu, dan kamu tidak harus melewatinya sendirian.</p>
+  </div>
+</section>
+
+</div>
+<div class="conf" id="conf" aria-hidden="true"></div>
+
+<script>
+var Q=[
+["Di grup kelas, ada yang bercanda soal tubuh temanmu. Semua tertawa, tapi temanmu diam dan menunduk. Itu termasuk apa?",["Cuma bercanda, jangan baper","Pelecehan verbal, karena yang menentukan adalah perasaan penerimanya","Wajar kalau sudah akrab","Salah dia sendiri kalau tersinggung"],1,"Komentar tentang tubuh yang bikin orang tidak nyaman itu pelecehan, bukan candaan. Kamu bisa menegur atau menemani temanmu setelahnya.","Lihat reaksi orang yang jadi bahan candaan."],
+["Banyak orang mengira pelaku kekerasan seksual itu orang asing yang menyeramkan. Faktanya bagaimana?",["Betul, hampir semuanya orang asing","Pelakunya selalu orang dewasa","Pelakunya hanya orang yang tampak jahat","Sebagian besar pelaku dikenal korban, termasuk pacar dan teman"],3,"Data IJRS 2021: 87,9% pelaku adalah orang yang dikenal korban. Karena itu kita perlu paham, bukan hanya waspada pada orang asing.","Ingat angka 87,9% di booklet."],
+["Pacarmu bilang: “Kalau kamu sayang, kamu mau dong. Kalau nggak, kita putus.” Kalimat itu adalah...",["Bentuk pemaksaan, karena cinta tidak memaksa","Bukti dia benar-benar sayang","Hal biasa dalam pacaran","Ujian cinta yang harus kamu lewati"],0,"Persetujuan yang lahir dari ancaman dan rasa takut bukan consent. Kamu berhak bilang tidak tanpa takut ditinggal.","Cinta itu peduli, menghargai, dan tidak memaksa."],
+["Temanmu bercerita pacarnya menciumnya saat ia diam karena takut. Kata pacarnya, “Kamu kan nggak nolak.” Bagaimana yang benar?",["Benar, diam berarti mau","Benar, kalau sudah pacaran tidak perlu izin","Salah, diam dan ragu bukan persetujuan. Consent harus jelas dan antusias","Tergantung seberapa lama mereka pacaran"],2,"Banyak orang membeku (freeze) saat takut. Diam bukan tanda setuju. Kalau tidak yakin, tanya. Kalau ragu atau jawabannya tidak, berhenti.","Consent itu jelas, sukarela, dan bisa dicabut kapan saja."],
+["Temanmu cowok bercerita ia dipaksa oleh seniornya. Temanmu yang lain berkomentar, “Cowok kok jadi korban?” Apa faktanya?",["Cowok tidak mungkin jadi korban","Cowok tidak boleh mengeluh","Sekitar 1 dari 3 korban adalah laki-laki, jadi siapa pun bisa jadi korban","Itu hanya cerita untuk mencari perhatian"],2,"Data IJRS 2021: 33,3% korban adalah laki-laki. Korban laki-laki juga berhak dipercaya dan didampingi.","Ingat salah satu mitos vs fakta di booklet."],
+["Kenalan onlinemu rajin memuji, memanggil “sayang”, lalu minta foto pribadi dan bilang, “Jangan kasih tahu siapa-siapa ya.” Langkah paling aman?",["Kirim satu foto saja supaya dia berhenti","Rahasiakan dan lanjut ngobrol","Ajak dia bertemu supaya jelas","Jangan kirim foto, blokir dan laporkan akunnya, lalu cerita ke orang dewasa tepercaya"],3,"Itu pola grooming: perhatian, kepercayaan, lalu minta foto dan minta dirahasiakan. Rahasia yang membuatmu takut adalah tanda bahaya.","Perhatikan permintaan untuk merahasiakan."],
+["Foto pribadi teman sekelasmu tersebar di grup chat. Apa yang kamu lakukan?",["Forward ke teman lain supaya mereka tahu","Simpan dulu untuk jaga-jaga","Ikut komentar dan menertawakan","Jangan sebarkan, laporkan ke guru BK atau orang dewasa, dan dukung temanmu"],3,"Menyebarkan konten intim tanpa izin melukai korban dan bisa kena sanksi hukum. Kamu bisa jadi alasan temanmu merasa aman.","Jangan jadi bagian dari penyebarannya."],
+["Kamu melihat kakak kelas menarik celana adik kelas sambil bilang “becandaan.” Adik kelas itu tampak malu dan panik. Apa yang aman dan membantu?",["Alihkan perhatian atau ajak korban pergi, lalu panggil guru atau orang dewasa","Ikut tertawa supaya tidak dimusuhi","Merekam lalu mengunggahnya ke media sosial","Diam saja, bukan urusanku"],0,"Itu kekerasan seksual, bukan becandaan. Dalam 5D kamu bisa Distract (alihkan), Delegate (minta bantuan), atau Delay (menghampiri korban setelahnya). Pilih cara yang aman untukmu.","Ingat 5D: Direct, Distract, Delay, Document, Delegate."],
+["Temanmu bercerita bahwa ia jadi korban kekerasan seksual. Respons pertama yang paling membantu adalah...",["“Kenapa kamu tidak melawan?”","“Aku percaya kamu, dan ini bukan salahmu.”","“Kamu sih pakai baju begitu.”","“Sudahlah, lupakan saja.”"],1,"Dengarkan tanpa menghakimi, percayai, dan yakinkan bahwa ini bukan salahnya. Tanyakan apa yang ia butuhkan, hormati keputusannya, dan temani ke guru BK atau layanan bantuan.","Dukung, jangan menyalahkan."],
+["Bagaimana caramu ikut menciptakan sekolah yang jadi ruang aman?",["Menertawakan candaan seksual supaya terlihat asyik","Menegur candaan seksual yang merendahkan, jadi teman yang aman untuk bercerita, dan tidak menyebarkan aib orang","Menunggu guru yang bertindak, kita tidak perlu ikut","Menghindari topik ini karena tabu"],1,"Ruang aman dimulai dari kita. Kalau kamu atau temanmu butuh bantuan: SAPA 129 (telepon 129), guru BK, atau 112 jika darurat.","Pikirkan peranmu sebagai teman dan warga sekolah."]
+];
+var GOOD=["Yap!","Tepat!","Benar!","Mantap!","Keren!"],BAD=["Belum tepat.","Hampir!","Coba pahami lagi ya."];
+var $=function(i){return document.getElementById(i)};
+var cur=0,score=0,streak=0,best=0,locked=false,order=[],marks=[],answers=[];
+var ACC=["var(--vio)","var(--ora)","var(--teal)","var(--pink)","var(--blue)"];
+function show(id){["intro","game","result","review","reportpage"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});window.scrollTo(0,0)}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function dots(){$("dots").innerHTML=Q.map(function(_,i){return '<div class="dot '+(marks[i]||(i===cur?"cur":""))+'"></div>'}).join("")}
+function render(){
+  locked=false;var q=Q[cur];
+  order=shuffle([0,1,2,3]);
+  $("game").style.setProperty("--ac",ACC[cur%ACC.length]);
+  $("qn").textContent="Soal "+(cur+1)+" dari "+Q.length;
+  $("qt").textContent=q[0];
+  $("opts").innerHTML="";
+  order.forEach(function(oi,k){
+    var b=document.createElement("button");b.className="opt";
+    b.innerHTML="<b>"+"ABCD"[k]+"</b><span></span>";
+    b.lastChild.textContent=q[1][oi];
+    b.onclick=function(){pick(b,oi)};
+    $("opts").appendChild(b);
+  });
+  $("hintbtn").classList.remove("hide");$("hinttxt").classList.add("hide");
+  $("hinttxt").textContent=q[4];
+  $("fb").classList.add("hide");$("next").classList.add("hide");
+  $("streak").textContent=streak>1?"🔥 "+streak:"";
+  dots();
+}
+function pick(btn,oi){
+  if(locked)return;locked=true;
+  var q=Q[cur],ok=oi===q[2],btns=$("opts").children;
+  for(var k=0;k<4;k++){btns[k].disabled=true;if(order[k]===q[2])btns[k].classList.add("right")}
+  if(!ok)btn.classList.add("wrong");
+  if(ok){score++;streak++;best=Math.max(best,streak)}else{streak=0}
+  marks[cur]=ok?"ok":"no";answers[cur]=oi;snd(ok?(streak>=3?'streak':'ok'):'no');
+  var fb=$("fb");fb.className="fb "+(ok?"ok":"no");
+  var t=ok?GOOD[Math.floor(Math.random()*GOOD.length)]:BAD[Math.floor(Math.random()*BAD.length)];
+  fb.innerHTML="<strong></strong><span></span>";
+  fb.firstChild.textContent=t;fb.lastChild.textContent=q[3];
+  $("hintbtn").classList.add("hide");$("hinttxt").classList.add("hide");
+  $("streak").textContent=streak>1?"🔥 "+streak:"";
+  $("next").textContent=cur===Q.length-1?"Lihat hasil":"Lanjut";
+  $("next").classList.remove("hide");dots();
+  $("next").focus({preventScroll:true});
+}
+function finish(){
+  show("result");
+  $("score").textContent=score+"/"+Q.length;
+  var t,p;
+  if(score>=9){t="Penjaga Ruang Aman!";p="Kamu paham betul. Sekarang ajak temanmu supaya ikut paham."}
+  else if(score>=7){t="Teman yang Peduli";p="Pemahamanmu sudah kuat. Baca lagi bagian yang terlewat, lalu bagikan ke teman."}
+  else if(score>=4){t="Sedang Belajar";p="Bagus, kamu sudah mulai. Buka lagi booklet-nya, lalu coba kuis ini sekali lagi."}
+  else{t="Awal yang Baik";p="Tidak apa-apa. Baca booklet pelan-pelan, lalu coba lagi kapan pun kamu siap."}
+  $("rt").textContent=t;$("rp").textContent=p+" Streak terbaikmu: "+best+" jawaban benar berturut-turut.";
+  $("toast").textContent="";$("copy").classList.add("hide");
+  $('rekap').value=rekapText();$('rcp').textContent='Salin hasil';
+  if(TEACHER_WA){$('wguru').href=wa(TEACHER_WA,'Hasil kuis Ruang Aman: '+$('rekap').value);$('wguru').classList.remove('hide')}
+  mstop();if(score>=7)confetti();snd(score>=7?'win':'end');
+}
+function confetti(){
+  var c=$("conf"),cols=["#5B3FD1","#FF8A3D","#12A594","#FFD166"];c.innerHTML="";
+  for(var i=0;i<46;i++){var e=document.createElement("i");
+    e.style.left=Math.random()*100+"%";e.style.background=cols[i%4];
+    e.style.animationDuration=(2+Math.random()*2)+"s";e.style.animationDelay=(Math.random()*.6)+"s";c.appendChild(e)}
+  setTimeout(function(){c.innerHTML=""},4800);
+}
+var TEACHER_WA='';var SAPA_WA='628111129129';var UPTD_WA='6282314307079';
+var AC=null,muted=false,ID={n:'',k:'',s:''};
+function tn(f,t,d,ty,v){var o=AC.createOscillator(),g=AC.createGain();o.type=ty||'sine';o.frequency.value=f;var s=AC.currentTime+t;g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(v||0.18,s+0.02);g.gain.exponentialRampToValueAtTime(0.0001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d+0.05)}
+function snd(k){if(muted)return;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+ var S={tap:[[660,0,.07,'triangle']],ok:[[523,0,.12],[659,.1,.12],[784,.2,.22]],streak:[[659,0,.1],[784,.09,.1],[988,.18,.1],[1319,.27,.28]],no:[[220,0,.18,'sawtooth',.1],[165,.16,.28,'sawtooth',.1]],win:[[523,0,.14],[659,.14,.14],[784,.28,.14],[1047,.42,.4]],end:[[392,0,.2,'triangle'],[330,.2,.2,'triangle'],[262,.4,.4,'triangle']]}[k];
+ S.forEach(function(n){tn(n[0],n[1],n[2],n[3],n[4])})}catch(e){}}
+function cl(x){return x.replace(/\|/g,'/').replace(/^[=+\-@]+/,'')}
+function rekapText(){return [cl(ID.n),cl(ID.k),cl(ID.s),score+'/'+Q.length,new Date().toLocaleString('id-ID')].join('|')}
+function wa(num,text){return 'https://wa.me/'+num+'?text='+encodeURIComponent(text)}
+function cp(el,btn,label){try{navigator.clipboard.writeText(el.value).then(function(){btn.textContent='Tersalin ✓';setTimeout(function(){btn.textContent=label},2000)},function(){el.select()})}catch(e){el.select()}}
+function begin(){var n=$('fn').value.trim(),k=$('fk').value.trim(),s=$('fs').value.trim();
+ if(!n||!k||!s){$('err').classList.remove('hide');(!n?$('fn'):!k?$('fk'):$('fs')).focus();return}
+ $('err').classList.add('hide');ID={n:n,k:k,s:s};snd('tap');start()}
+var mt=null,mn=0,mnext=0,musOn=true;
+var LEAD=[523,659,784,659,880,784,659,523,587,698,880,698,784,659,587,523,523,659,784,1047,880,784,659,784,698,659,587,659,523,0,523,0],ROOT=[131,175,131,196];
+function mtick(){if(muted||!musOn||!AC)return;while(mnext<AC.currentTime+0.3){var i=mn%32,t=Math.max(0,mnext-AC.currentTime);if(LEAD[i])tn(LEAD[i],t,.2,'triangle',.05);if(i%2===0){var r=ROOT[Math.floor(i/8)];tn(i%4===0?r:r*1.5,t,.22,'square',.03)}mnext+=.25;mn++}}
+function mstart(){if(muted||!musOn)return;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();if(mt)clearInterval(mt);mn=0;mnext=AC.currentTime+.1;mt=setInterval(mtick,100)}catch(e){}}
+function mstop(){if(mt){clearInterval(mt);mt=null}}
+function inGame(){return !$('game').classList.contains('hide')}
+$('mute').addEventListener('click',function(){setTimeout(function(){if(muted)mstop();else if(inGame())mstart()},0)});
+$('mus').onclick=function(){musOn=!musOn;this.textContent=musOn?'🎵':'🔕';this.setAttribute('aria-pressed',String(musOn));if(!musOn)mstop();else if(inGame())mstart()};
+function start(){cur=0;score=0;streak=0;best=0;marks=[];answers=[];show("game");render();mstart()}
+$('mute').onclick=function(){muted=!muted;this.textContent=muted?'🔇':'🔊';this.setAttribute('aria-pressed',String(muted))};
+$('rpslot').appendChild(document.querySelector('.report'));$('rpbtn').onclick=function(){show('reportpage')};$('rpback').onclick=function(){show('result')};
+$('rcp').onclick=function(){cp($('rekap'),this,'Salin hasil')};
+$('rcopy').onclick=function(){cp($('rmsg'),this,'Salin pesan')};
+$('rmake').onclick=function(){
+ var role=$('rrole').value,t=$('rtext').value.trim()||'Saya ingin bercerita dan butuh bantuan.',w=$('rwhere').value.trim(),n=$('rname').value.trim();
+ var msg='Halo, saya ingin meminta bantuan terkait kekerasan seksual.\n'+role+'.\n'+(w?'Tempat/waktu: '+w+'\n':'')+'Cerita singkat: '+t+(n?'\nNama saya: '+n:'\n(Saya belum ingin menyebut nama.)');
+ $('rmsg').value=msg;$('rsapa').href=wa(SAPA_WA,msg);
+ $('rguru').href=wa(UPTD_WA,msg);
+ $('rout').classList.remove('hide');snd('tap');$('rout').scrollIntoView({behavior:'smooth',block:'nearest'})};
+function openReview(){
+  show("review");
+  $("rvsum").textContent="Kamu benar "+score+" dari "+Q.length+". Baca penjelasannya supaya makin paham.";
+  var h="";
+  Q.forEach(function(q,i){var ok=answers[i]===q[2];
+    h+='<div class="rv '+(ok?"ok":"no")+'"><div class="rvn">Soal '+(i+1)+' · '+(ok?"Benar":"Perlu dipelajari lagi")+'</div><h3></h3><div class="rva"></div><div class="rvb"></div><div class="rvc"></div></div>'});
+  $("rvlist").innerHTML=h;
+  var items=$("rvlist").children;
+  Q.forEach(function(q,i){var el=items[i],ok=answers[i]===q[2];
+    el.querySelector("h3").textContent=q[0];
+    el.querySelector(".rva").textContent=(ok?"✅ Jawabanmu: ":"❌ Jawabanmu: ")+q[1][answers[i]];
+    var b=el.querySelector(".rvb");if(ok)b.remove();else b.textContent="✅ Jawaban benar: "+q[1][q[2]];
+    el.querySelector(".rvc").textContent="💡 "+q[3]});
+}
+$("start").onclick=begin;$("again").onclick=start;$("rvagain").onclick=start;$("rvbtn").onclick=openReview;$("rvback").onclick=function(){show("result")};
+$("next").onclick=function(){snd('tap');if(cur<Q.length-1){cur++;render()}else finish()};
+$("hintbtn").onclick=function(){$("hinttxt").classList.remove("hide");$("hintbtn").classList.add("hide")};
+$("share").onclick=function(){
+  var txt="Aku dapat skor "+score+"/"+Q.length+" di kuis “Ruang Aman Dimulai dari Kita”. Yuk coba juga dan jadi penjaga ruang aman di sekolah!";
+  var done=function(){$("toast").textContent="Teks skor tersalin. Tempel ke chat atau story kamu.";$("copy").classList.add("hide")};
+  var fallback=function(){$("copy").value=txt;$("copy").classList.remove("hide");$("copy").select();$("toast").textContent="Salin teks di bawah ini lalu bagikan."};
+  try{
+    if(navigator.share){navigator.share({text:txt}).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done,fallback)}
+    else fallback();
+  }catch(e){fallback()}
+};
+</script>
+</body>
+</html>
